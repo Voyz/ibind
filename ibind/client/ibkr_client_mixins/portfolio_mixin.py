@@ -72,8 +72,8 @@ class PortfolioMixin:  # pragma: no cover
         Provides all positions held in the account acquired as a combination, including values such as ratios, size, and market value.
 
         Parameters:
-            account_id (str, optional): The account ID for which account should place the order.
-            nocache (bool, optional): Set if request should be made without caching. Defaults to false.
+            account_id (str, optional): The account to retrieve positions for. Defaults to the client's account ID.
+            no_cache (bool, optional): Set to True to bypass the cache. Defaults to False.
         """
 
         if account_id is None:
@@ -99,8 +99,8 @@ class PortfolioMixin:  # pragma: no cover
         Returns a list of positions for the given account. The endpoint supports paging, each page will return up to 100 positions.
 
         Parameters:
-            account_id (str, optional): The account ID for which account should place the order.
-            page_id (str, optional): The “page” of positions that should be returned. One page contains a maximum of 100 positions. Pagination starts at 0.
+            account_id (str, optional): The account to retrieve positions for. Defaults to the client's account ID.
+            page (int, optional): Zero-based page number. Each page contains up to 100 positions. Defaults to 0.
             model (str, optional): Code for the model portfolio to compare against.
             sort (str, optional): Declare the table to be sorted by which column.
             direction (str, optional): The order to sort by. 'a' means ascending 'd' means descending.
@@ -133,7 +133,7 @@ class PortfolioMixin:  # pragma: no cover
         This endpoint provides near-real time updates and removes caching otherwise found in the /portfolio/{accountId}/positions/{pageId} endpoint.
 
         Parameters:
-            account_id (str, optional): The account ID for which account should place the order.
+            account_id (str, optional): The account to retrieve positions for. Defaults to the client's account ID.
             model (str, optional): Code for the model portfolio to compare against.
             sort (str, optional): Declare the table to be sorted by which column.
             direction (str, optional): The order to sort by. 'a' means ascending 'd' means descending.
@@ -156,7 +156,7 @@ class PortfolioMixin:  # pragma: no cover
         Returns a list containing position details only for the specified conid.
 
         Parameters:
-            account_id (str): The account ID for which account should place the order.
+            account_id (str): The account to retrieve the position for.
             conid (str): The contract ID to receive position information on.
         """
         if account_id is None:
